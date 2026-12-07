@@ -1,0 +1,359 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 8vw, 6.5rem);
+  background: #fff;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.3rem 1rem 0.3rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-600);
+}
+
+.pillRating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.title {
+  margin-top: 1.75rem;
+  font-size: clamp(2.75rem, 1.4rem + 4.6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.accent {
+  color: var(--blue-600);
+}
+
+.lead {
+  margin-top: 1.75rem;
+  max-width: 35rem;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 1rem 2.5rem;
+  margin-top: 3.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.star {
+  font-size: 1.25rem;
+  color: var(--gold-500);
+}
+
+.statLabel {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  color: var(--ink-500);
+}
+
+/* Product visual */
+.visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 540px);
+}
+
+.halo {
+  position: absolute;
+  inset: 4% 2% 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #e6f0fd 0%, #f1f6fe 60%, rgba(255, 255, 255, 0) 100%);
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+}
+
+/* The renders sit on pure white; multiply lets the soft halo show through that white. */
+.product {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.productActive {
+  opacity: 1;
+  transform: none;
+}
+
+.chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 1rem 0.65rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.chip > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.chipTop {
+  top: 14%;
+  left: -6%;
+}
+
+.chipBottom {
+  top: 52%;
+  right: -4%;
+}
+
+.chipIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.chipIconTeal {
+  background: var(--teal-50);
+  color: var(--teal-600);
+}
+
+.chipValue {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-900);
+}
+
+.chipLabel {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(100%, 420px);
+  margin: 0.5rem auto 0;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.pickerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.pickerName {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.pickerColour {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.pickerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 38px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  transition: background-color 0.15s;
+}
+
+.pickerLink:hover {
+  background: var(--surface-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .chipBottom {
+    animation-delay: -3s;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, auto);
+    gap: 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visual {
+    width: min(100%, 440px);
+  }
+
+  .chipTop {
+    left: -0.5rem;
+  }
+
+  .chipBottom {
+    right: -0.5rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .pillText {
+    display: none;
+  }
+
+  .chip {
+    padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+  }
+
+  .chipIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .picker {
+    gap: 0.75rem;
+    padding-left: 1rem;
+  }
+
+  .pickerName {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Narrow phones: name and View on top, colours underneath */
+@media (max-width: 420px) {
+  .picker {
+    flex-wrap: wrap;
+    row-gap: 0.875rem;
+    padding: 1rem 1rem 1rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .pickerText {
+    order: 1;
+  }
+
+  .pickerLink {
+    order: 2;
+  }
+
+  .pickerSwatches {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  .pickerLink {
+    height: 44px;
+    padding: 0 1.125rem;
+  }
+}

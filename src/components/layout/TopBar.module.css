@@ -1,0 +1,61 @@
+.bar {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-500);
+  font-size: 0.8125rem;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 40px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.item > svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-400);
+}
+
+a.item:hover {
+  color: var(--ink-900);
+}
+
+@media (max-width: 1080px) {
+  .group:first-child .item:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .bar {
+    display: none;
+  }
+}
+
+/* Touch screens (tablets, phones in landscape): links fill the bar's height so they are easy to tap */
+@media (pointer: coarse) {
+  .inner {
+    height: 44px;
+  }
+
+  a.item {
+    min-height: 44px;
+  }
+}

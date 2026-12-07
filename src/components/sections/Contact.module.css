@@ -1,0 +1,302 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* Left: shop photo and branches */
+.store {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--surface-2);
+}
+
+.store img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 963;
+  object-fit: cover;
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.branch {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink-900);
+}
+
+.branchLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.branchName {
+  margin-top: 0.3rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--ink-500);
+}
+
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.directions:hover {
+  text-decoration-color: var(--ink-900);
+}
+
+.quick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  color: var(--ink-700);
+}
+
+.quick li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quick svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--blue-600);
+}
+
+.quick a {
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.quick a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Right: enquiry form */
+.form {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.formTitle {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+  letter-spacing: -0.03em;
+}
+
+.formIntro {
+  margin-top: 0.5rem;
+  font-size: 0.975rem;
+  color: var(--ink-500);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1rem;
+  margin-top: 2rem;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-800);
+}
+
+.required {
+  margin-left: 2px;
+  color: var(--danger);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-400);
+}
+
+.input {
+  width: 100%;
+  height: 52px;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem;
+  color: var(--ink-900);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.input::placeholder {
+  color: var(--ink-400);
+}
+
+.input:hover {
+  border-color: var(--ink-300);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink-900);
+  box-shadow: 0 0 0 4px rgba(11, 19, 36, 0.08);
+}
+
+.select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235d6777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 0.8rem 1rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.invalid,
+.invalid:hover {
+  border-color: var(--danger);
+}
+
+.invalid:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.12);
+}
+
+.error {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.submit {
+  margin-top: 1.75rem;
+}
+
+.fineprint {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: var(--ink-500);
+}
+
+.fineprint a,
+.success a {
+  font-weight: 600;
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #a7e3d9;
+  border-radius: var(--radius);
+  background: var(--teal-50);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #065f55;
+}
+
+.success svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .fields,
+  .branches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form {
+    border-radius: var(--radius-lg);
+  }
+}
+
+@media (max-width: 380px) {
+  .form {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Touch screens: every link is at least 44px tall, so it is easy to tap */
+@media (pointer: coarse) {
+  .directions {
+    min-height: 44px;
+    margin-top: 0.25rem;
+  }
+
+  .quick {
+    gap: 0;
+  }
+
+  .quick a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
