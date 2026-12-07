@@ -1,0 +1,185 @@
+.featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.photoCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.photoCard:hover .photo img {
+  transform: scale(1.04);
+}
+
+.photoBody {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.photoTitle {
+  margin-top: 0.3rem;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.detail {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-500);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.thumb svg {
+  width: 22px;
+  height: 22px;
+}
+
+.thumb[data-tone='blue'] {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+
+.thumb[data-tone='teal'] {
+  background: var(--teal-50);
+  color: var(--teal-600);
+}
+
+.thumb[data-tone='green'] {
+  background: #eef7ea;
+  color: #3f8a2f;
+}
+
+.thumb[data-tone='violet'] {
+  background: #f3effb;
+  color: #6d4bc3;
+}
+
+.thumb[data-tone='amber'] {
+  background: #fdf5e4;
+  color: #a86a00;
+}
+
+.thumb[data-tone='slate'] {
+  background: var(--surface-2);
+  color: var(--ink-700);
+}
+
+.thumb[data-tone='whatsapp'] {
+  background: #e9f7ee;
+  color: var(--whatsapp-btn);
+}
+
+/* Last cell: "Another brand?" opens WhatsApp */
+.askLink {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  color: inherit;
+}
+
+.askLink .name,
+.askLink .meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.askLink .meta {
+  font-weight: 500;
+  color: var(--whatsapp-btn);
+}
+
+.askLink:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.meta {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--ink-500);
+}
+
+.metaBrand {
+  font-weight: 500;
+  color: var(--ink-700);
+}
+
+@media (max-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

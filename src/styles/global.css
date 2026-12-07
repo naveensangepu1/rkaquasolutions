@@ -1,0 +1,537 @@
+/* ==========================================================================
+   Design tokens
+   Type pairing follows CRED's approach: a sharp, high-contrast serif for
+   headings (Fraunces, in place of Cirka) and a geometric sans for everything
+   else (Outfit, in place of Gilroy). Both are open-source.
+   ========================================================================== */
+:root {
+  /* Brand blue, from the R.K droplet */
+  --blue-50: #eff5fe;
+  --blue-100: #dbe8fc;
+  --blue-200: #bcd4f8;
+  --blue-400: #4f93ec;
+  --blue-500: #2b7de4;
+  --blue-600: #0d63d1;
+  --blue-700: #0a4fa8;
+  --blue-800: #0b3f82;
+
+  /* Logo swoosh accents, used sparingly */
+  --lime-500: #8cc63f;
+  --sun-400: #f7c51e;
+
+  --gold-500: #e3a21a;
+  --teal-50: #e8f6f3;
+  --teal-600: #0b7f70;
+
+  /* Neutrals */
+  --ink-900: #0b1324;
+  --ink-800: #1a2333;
+  --ink-700: #323c4d;
+  --ink-600: #4a5466;
+  --ink-500: #5d6777;
+  --ink-400: #8a93a2;
+  --ink-300: #b9c0ca;
+  --line: #e9ecf1;
+  --line-strong: #d7dce4;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --surface-3: #eef1f5;
+
+  /* WhatsApp: brand green for icons, a darker green where white text sits on it */
+  --whatsapp: #25d366;
+  --whatsapp-btn: #15803d;
+  --whatsapp-btn-hover: #166534;
+
+  --danger: #b91c1c;
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-xs: 0 1px 2px rgba(11, 19, 36, 0.05);
+  --shadow-sm: 0 1px 2px rgba(11, 19, 36, 0.04), 0 4px 12px rgba(11, 19, 36, 0.05);
+  --shadow-md: 0 2px 6px rgba(11, 19, 36, 0.04), 0 12px 32px rgba(11, 19, 36, 0.08);
+  --shadow-lg: 0 8px 20px rgba(11, 19, 36, 0.06), 0 28px 64px rgba(11, 19, 36, 0.12);
+
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-h: 76px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  scrollbar-gutter: stable;
+  /* Soft blue flash when a link or button is tapped on a phone */
+  -webkit-tap-highlight-color: rgba(13, 99, 209, 0.12);
+}
+
+/* Lock page scroll while a modal dialog is open */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  /* Safety net: nothing decorative may ever make the page scroll sideways on a phone */
+  overflow-x: clip;
+  /* Long words (addresses, numbers) wrap instead of pushing the page wider */
+  overflow-wrap: break-word;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-700);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01';
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--blue-100);
+  color: var(--ink-900);
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+/* A hairline between two sections that sit on the same white background */
+.section--rule {
+  position: relative;
+}
+
+.section--rule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  height: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink-900);
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   Section headings
+   ========================================================================== */
+.section-head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-head--center {
+  text-align: center;
+}
+
+.section-head--center .section-lead {
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+.section-title {
+  font-size: clamp(2.125rem, 1.3rem + 2.8vw, 3.375rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.section-title .accent {
+  color: var(--blue-600);
+}
+
+.section-lead {
+  margin-top: 1.25rem;
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--ink-500);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  --btn-h: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  /* min-height, not height: a long label on a narrow phone wraps onto two lines instead of overflowing */
+  min-height: var(--btn-h);
+  max-width: 100%;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+/* Phones: a long label may wrap rather than push past the screen edge */
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+  }
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--sm {
+  --btn-h: 42px;
+  padding: 0 1.125rem;
+  font-size: 0.9rem;
+}
+
+.btn--lg {
+  --btn-h: 56px;
+  padding: 0 1.875rem;
+  font-size: 1.0313rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--ink-900);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(11, 19, 36, 0.2);
+}
+
+.btn--primary:hover {
+  background: #000;
+  box-shadow: 0 10px 24px rgba(11, 19, 36, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn--blue {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.btn--blue:hover {
+  background: var(--blue-700);
+  box-shadow: 0 10px 24px rgba(13, 99, 209, 0.28);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background: #fff;
+  color: var(--ink-900);
+  border-color: var(--line-strong);
+}
+
+.btn--secondary:hover {
+  border-color: var(--ink-900);
+}
+
+.btn--whatsapp {
+  background: var(--whatsapp-btn);
+  color: #fff;
+}
+
+.btn--whatsapp:hover {
+  background: var(--whatsapp-btn-hover);
+  box-shadow: 0 10px 24px rgba(21, 128, 61, 0.26);
+  transform: translateY(-1px);
+}
+
+/* Text link with an arrow, e.g. "View details →" */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.link-arrow svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s var(--ease);
+}
+
+.link-arrow:hover svg {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Colour swatches (product cards, dialog, hero, colour range)
+   ========================================================================== */
+.swatch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--swatch-size, 22px);
+  height: var(--swatch-size, 22px);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgba(11, 19, 36, 0.14);
+}
+
+button.swatch {
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+@media (hover: hover) {
+  button.swatch:hover {
+    transform: scale(1.12);
+  }
+}
+
+.swatch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--swatch-gap, 10px);
+}
+
+.swatch-group--nowrap {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+/*
+ * Touch screens: slightly bigger dots, more space between them, and an invisible
+ * tap area that fills that space, so each colour is easy to hit with a finger.
+ */
+@media (pointer: coarse) {
+  .swatch-group {
+    gap: 14px;
+  }
+
+  .swatch-group .swatch {
+    width: max(var(--swatch-size, 22px), 26px);
+    height: max(var(--swatch-size, 22px), 26px);
+  }
+
+  button.swatch::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+  }
+
+  /* Small buttons get a finger-sized height */
+  .btn--sm {
+    --btn-h: 44px;
+  }
+}
+
+/* Ring around the chosen colour */
+button.swatch::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.15s;
+}
+
+button.swatch[aria-pressed='true']::after {
+  border-color: var(--ink-900);
+}
+
+/* ==========================================================================
+   Scroll reveal
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Mobile action bar spacing
+   ========================================================================== */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

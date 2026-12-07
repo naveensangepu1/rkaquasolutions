@@ -1,0 +1,74 @@
+.fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--whatsapp-btn);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(21, 128, 61, 0.35);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s var(--ease);
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+  background: var(--whatsapp-btn-hover);
+  box-shadow: 0 14px 34px rgba(21, 128, 61, 0.45);
+}
+
+/* Label slides out on hover/focus */
+.fabLabel {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  transition:
+    max-width 0.3s var(--ease),
+    margin 0.3s var(--ease);
+}
+
+.fab:hover .fabLabel,
+.fab:focus-visible .fabLabel {
+  max-width: 180px;
+  margin-left: 0.625rem;
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  padding: 0.625rem var(--gutter) calc(0.625rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(12, 26, 43, 0.08);
+}
+
+@media (max-width: 767px) {
+  .fab {
+    display: none;
+  }
+
+  .bar {
+    display: grid;
+  }
+}
+
+/* Both labels stay on one line, even on the narrowest phones */
+.bar :global(.btn) {
+  white-space: nowrap;
+  padding-inline: 0.75rem;
+}

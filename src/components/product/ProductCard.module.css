@@ -1,0 +1,210 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:has(.trigger:focus-visible) .media {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 3px;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  isolation: isolate;
+}
+
+.media::after {
+  /* Hairline inside the image, so light photos keep an edge on the white page */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(11, 19, 36, 0.06);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.image {
+  transition: transform 0.7s var(--ease);
+}
+
+.card:hover .image {
+  transform: scale(1.035);
+}
+
+.badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #fff;
+  color: var(--ink-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge[data-tone='gold']::before,
+.badge[data-tone='blue']::before,
+.badge[data-tone='dark']::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+}
+
+.badge[data-tone='gold']::before {
+  background: var(--gold-500);
+}
+
+.badge[data-tone='blue']::before {
+  background: var(--blue-600);
+}
+
+.badge[data-tone='dark']::before {
+  background: var(--ink-900);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 0.25rem 0;
+}
+
+.colourRow {
+  position: relative;
+  z-index: 3; /* above the stretched card link, so the swatches stay clickable */
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 28px;
+}
+
+.swatches {
+  padding: 4px;
+  margin: -4px;
+}
+
+.colourName {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-500);
+}
+
+@media (max-width: 480px) {
+  .colourRow {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+
+  .colourName {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+.brand {
+  margin-top: 1.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.name {
+  margin-top: 0.35rem;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.trigger {
+  text-align: left;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+
+.trigger:focus-visible {
+  outline: none;
+}
+
+.trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.summary {
+  margin-top: 0.6rem;
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+
+.specs {
+  margin-block: 0.75rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-400);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+
+.price small {
+  margin-left: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-500);
+}
+
+.ask {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.more {
+  font-size: 0.9rem;
+}
+
+.card:hover .more svg {
+  transform: translateX(3px);
+}
