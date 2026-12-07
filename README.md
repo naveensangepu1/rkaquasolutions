@@ -17,6 +17,10 @@ npm run preview  # serve the production build locally
 Netlify, Vercel, GitHub Pages, Cloudflare Pages, or the `public_html` folder on cPanel hosting.
 Asset paths are relative, so the site also works from a sub-folder.
 
+On Netlify, connect the GitHub repository and it builds on every push to `main`. The build command
+(`npm run build`) and publish folder (`dist`) are set in `netlify.toml`. Never publish the repository
+root: its `index.html` is the source template, and on its own it shows a blank page.
+
 ## Editing content
 
 You rarely need to touch components. Content lives in `src/data/`:
